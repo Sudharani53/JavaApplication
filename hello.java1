@@ -1,0 +1,67 @@
+5th:(CI/CD)
+node {
+    stage('Clone') {
+        git branch: 'main',
+            url: 'https://github.com/Sudharani53/Sudha1.git'
+    }
+
+    stage('Compile') {
+        sh 'javac Hello.java'
+    }
+
+    stage('Execute') {
+        sh 'java Hello'
+    }
+}
+
+
+8th:(Scripted)
+
+node {
+    stage('Build') {
+        echo 'Building Java Application'
+    }
+
+    stage('Test') {
+        echo 'Testing Java Application'
+    }
+
+    stage('Deploy') {
+        echo 'Deploying Java Application'
+    }
+
+    echo 'Thank you'
+}
+
+
+7th:declarative
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building ..'
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Testing..'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying...'
+            }
+        }
+    }
+    post{
+        always{
+            echo 'Thank you'
+        }
+    }
+}
+
+
+
