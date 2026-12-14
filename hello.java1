@@ -62,6 +62,34 @@ pipeline {
         }
     }
 }
+(or)
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                git 'https://github.com/USERNAME/JavaApp.git'
+                sh 'javac Hello.java'
+                echo 'Build Successful'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'java Hello'
+                echo 'Test Successful'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploy Successful'
+            }
+        }
+    }
+}
+
 
 
 
