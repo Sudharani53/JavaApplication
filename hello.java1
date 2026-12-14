@@ -69,7 +69,7 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                git 'https://github.com/USERNAME/JavaApp.git'
+                git url:'https://github.com/USERNAME/JavaApp.git',branch:'main'
                 sh 'javac Hello.java'
                 echo 'Build Successful'
             }
